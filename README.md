@@ -17,7 +17,7 @@ Open http://localhost:3000. Changes to source files reload automatically. Restar
 
 ## Configuration
 
-`config/business.ts` is the source for cup sizes, prices, and contact/map settings.
+`config/business.ts` is the source for cup sizes, prices, the sharing promotion, and contact/map settings.
 
 | Environment variable | Purpose | Default |
 | --- | --- | --- |
@@ -30,7 +30,9 @@ When `WHATSAPP_PHONE` is valid, “¿Te ayudamos?” opens `wa.me` with a Spanis
 
 These variables are read on the server at request time, so the Docker image does not need rebuilding to update them. On Vercel, add them to the appropriate project's environment and redeploy to apply environment changes.
 
-Prices are currently **referential**: small $1,800 CLP, medium $2,000 CLP, large $2,500 CLP. Update `cupSizes` before publishing final prices. No cup volumes, business history, phone number, or domain have been invented.
+Cup prices: small $2,000 CLP, medium $2,500 CLP, large $3,500 CLP.
+
+The **Promociones** section shows the owner's current sharing pack: 5 liters of juice, 15 peaches (huesillos), and 1 kilogram of mote for $18,000 CLP. Pickup only at Plaza Arica from 12:00 to 15:00; reserve one day ahead with a $5,000 CLP deposit. The general opening hours remain 11:00–19:00. Update `sharingPromotion` when the offer changes. No cup volumes, business history, phone number, or domain have been invented.
 
 ## Docker
 
@@ -63,14 +65,14 @@ The multi-stage image uses Next.js standalone output and runs as a non-root user
 app/                       Next.js routes, metadata, global styles
 components/atoms/          Icons, illustration, section heading
 components/molecules/      Brand, price card, contact button
-components/organisms/      Header, hero, menu, visit section, footer
+components/organisms/      Header, hero, menu, promotions, visit section, footer
 components/templates/      Landing page composition
 config/business.ts         Business configuration and prices
 lib/contact.ts             WhatsApp and map URL builders
 tests/                     URL and configuration regression tests
 ```
 
-The illustration is original inline SVG; there are no external stock images, tracking scripts, or downloaded fonts. Only the floating contact widget needs client-side state. The embedded Google Map is lazy-loaded and needs internet access; the directions link is also available if the embed is blocked. Animations are limited to a short hero entrance and hover transitions, and respect reduced-motion preferences.
+The drink illustration is original inline SVG. `public/tia-nena-logo.webp` is the owner's circular logo, cropped from the supplied screenshot with a transparent exterior; it is reused in the header/footer and favicon. The cream, dark slate, copper, and muted gold palette complements it. There are no external stock images, tracking scripts, or downloaded fonts. Only the floating contact widget needs client-side state. The embedded Google Map is lazy-loaded and needs internet access; the directions link is also available if the embed is blocked. Animations are limited to a short hero entrance and hover transitions, and respect reduced-motion preferences.
 
 ## Checks
 

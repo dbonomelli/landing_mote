@@ -19,23 +19,34 @@ export function getBusinessConfig() {
 export const cupSizes = [
   {
     name: "Pequeño",
-    price: 1800,
+    price: 2000,
     caption: "Un gustito para seguir el día.",
     size: "small",
   },
   {
     name: "Mediano",
-    price: 2000,
+    price: 2500,
     caption: "Una pausa del tamaño perfecto.",
     size: "medium",
   },
   {
     name: "Grande",
-    price: 2500,
+    price: 3500,
     caption: "Más de ese sabor que te gusta.",
     size: "large",
   },
 ] as const;
+
+export const sharingPromotion = {
+  juiceLiters: 5,
+  peachCount: 15,
+  wheatKilograms: 1,
+  price: 18000,
+  deposit: 5000,
+  pickupLocation: "Plaza Arica",
+  pickupStart: "12:00",
+  pickupEnd: "15:00",
+} as const;
 
 export function formatPrice(price: number) {
   return new Intl.NumberFormat("es-CL", {

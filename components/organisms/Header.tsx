@@ -12,6 +12,7 @@ export function Header() {
           <Brand />
           <nav aria-label="Navegación principal">
             <a href="#sabores">Nuestros tamaños</a>
+            <a href="#promociones">Promociones</a>
             <a className="nav-visit" href="#visitanos">
               Ven a vernos <Icon name="arrow" />
             </a>

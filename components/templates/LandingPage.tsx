@@ -1,6 +1,7 @@
 import { Header } from "@/components/organisms/Header";
 import { Hero } from "@/components/organisms/Hero";
 import { Menu } from "@/components/organisms/Menu";
+import { Promotions } from "@/components/organisms/Promotions";
 import { Visit } from "@/components/organisms/Visit";
 import { Footer } from "@/components/organisms/Footer";
 import { ContactButton } from "@/components/molecules/ContactButton";
@@ -29,6 +30,7 @@ export async function LandingPage() {
           <Icon name="sun" />
         </div>
         <Menu />
+        <Promotions />
         <Visit business={business} />
       </main>
       <Footer />
