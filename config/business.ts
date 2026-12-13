@@ -7,6 +7,8 @@ export function getBusinessConfig() {
     name: "Mote Donde La Tia Nena",
     hours: "Lunes a domingo · 11:00 a 19:00",
     location: "Plaza Arica, cerca de Maipú, Santiago",
+    // Keep hidden until the owner chooses the public WhatsApp number.
+    isContactEnabled: false,
     mapQuery,
     map: buildMapUrls(mapQuery),
     whatsappUrl: buildWhatsAppUrl(

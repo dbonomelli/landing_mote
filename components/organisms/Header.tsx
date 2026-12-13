@@ -1,5 +1,6 @@
 import { Brand } from "@/components/molecules/Brand";
 import { Icon } from "@/components/atoms/Icon";
+import { ThemeSelect } from "@/components/molecules/ThemeSelect";
 
 export function Header() {
   return (
@@ -17,6 +18,7 @@ export function Header() {
               Ven a vernos <Icon name="arrow" />
             </a>
           </nav>
+          <ThemeSelect />
         </div>
       </header>
     </>

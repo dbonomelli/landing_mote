@@ -26,13 +26,19 @@ Open http://localhost:3000. Changes to source files reload automatically. Restar
 
 The default coordinates are the exact business pin from the Google Maps link supplied by the owner: https://maps.app.goo.gl/gDD22X3eD9uM8HtBA.
 
-When `WHATSAPP_PHONE` is valid, “¿Te ayudamos?” opens `wa.me` with a Spanish greeting. No message is sent automatically. Without a valid number, the button remains interactive and shows visiting hours/location instead of a broken or invented recipient. Set the number to activate the direct WhatsApp conversation; do not commit the owner's number. This is a public contact number once enabled, not a secret API credential.
+The floating “¿Te ayudamos?” button is **temporarily hidden** while the owner chooses the contact number. `getBusinessConfig().isContactEnabled` is `false`; setting `WHATSAPP_PHONE` alone does not show it. When the owner is ready, set the number and change `isContactEnabled` to `true` in `config/business.ts`. The existing widget and URL builder are retained: a valid number opens `wa.me` with a Spanish greeting; a missing/invalid number shows visiting details rather than an invented recipient. No message is sent automatically. Do not commit the owner's number. This is a public contact number once enabled, not a secret API credential.
 
 These variables are read on the server at request time, so the Docker image does not need rebuilding to update them. On Vercel, add them to the appropriate project's environment and redeploy to apply environment changes.
 
 Cup prices: small $2,000 CLP, medium $2,500 CLP, large $3,500 CLP.
 
 The **Promociones** section shows the owner's current sharing pack: 5 liters of juice, 15 peaches (huesillos), and 1 kilogram of mote for $18,000 CLP. Pickup only at Plaza Arica from 12:00 to 15:00; reserve one day ahead with a $5,000 CLP deposit. The general opening hours remain 11:00–19:00. Update `sharingPromotion` when the offer changes. No cup volumes, business history, phone number, or domain have been invented.
+
+## Appearance
+
+The header's **Tema** selector offers **Sistema**, **Claro**, and **Oscuro**. The default follows the device’s color preference and responds to system changes. An explicit selection is saved locally in the browser and restored before first paint; switching back to Sistema removes the override. With blocked browser storage, the selector still works for the current page. Without JavaScript, the page follows the system theme through CSS.
+
+The dark palette preserves the slate, cream, copper, and gold branding across the header, hero, cup cards, promotion, and footer. The embedded Google Map is controlled by Google and may retain its own color scheme.
 
 ## Docker
 
@@ -64,15 +70,16 @@ The multi-stage image uses Next.js standalone output and runs as a non-root user
 ```text
 app/                       Next.js routes, metadata, global styles
 components/atoms/          Icons, illustration, section heading
-components/molecules/      Brand, price card, contact button
+components/molecules/      Brand, price card, theme selector, contact button
 components/organisms/      Header, hero, menu, promotions, visit section, footer
 components/templates/      Landing page composition
 config/business.ts         Business configuration and prices
 lib/contact.ts             WhatsApp and map URL builders
-tests/                     URL and configuration regression tests
+lib/theme.ts               Theme preference normalization and first-paint script
+tests/                     URL, configuration, and theme regression tests
 ```
 
-The drink illustration is original inline SVG. `public/tia-nena-logo.webp` is the owner's circular logo, cropped from the supplied screenshot with a transparent exterior; it is reused in the header/footer and favicon. The cream, dark slate, copper, and muted gold palette complements it. There are no external stock images, tracking scripts, or downloaded fonts. Only the floating contact widget needs client-side state. The embedded Google Map is lazy-loaded and needs internet access; the directions link is also available if the embed is blocked. Animations are limited to a short hero entrance and hover transitions, and respect reduced-motion preferences.
+The drink illustration is original inline SVG. `public/tia-nena-logo.webp` is the owner's circular logo, cropped from the supplied screenshot with a transparent exterior; it is reused in the header/footer and favicon. The cream, dark slate, copper, and muted gold palette complements it. There are no external stock images, tracking scripts, or downloaded fonts. Only the theme selector and the retained (currently hidden) contact widget need client-side state. The embedded Google Map is lazy-loaded and needs internet access; the directions link is also available if the embed is blocked. Animations are limited to a short hero entrance and hover transitions, and respect reduced-motion preferences.
 
 ## Checks
 

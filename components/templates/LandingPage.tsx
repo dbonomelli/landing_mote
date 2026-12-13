@@ -34,7 +34,9 @@ export async function LandingPage() {
         <Visit business={business} />
       </main>
       <Footer />
-      <ContactButton whatsappUrl={business.whatsappUrl} />
+      {business.isContactEnabled && (
+        <ContactButton whatsappUrl={business.whatsappUrl} />
+      )}
     </div>
   );
 }
