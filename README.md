@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mote Donde La Tia Nena
 
-## Getting Started
+A small, responsive Spanish-language landing page for a mote con huesillo business in Plaza Arica, near Maipú, Santiago. Built with Next.js App Router, React, and TypeScript. Source code and documentation are in English.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 24 LTS (the version is in `.nvmrc`). No API keys or database are required.
+
+```sh
+nvm use
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Changes to source files reload automatically. Restart the server after changing `.env.local`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`config/business.ts` is the source for cup sizes, prices, and contact/map settings.
 
-## Learn More
+| Environment variable | Purpose | Default |
+| --- | --- | --- |
+| `WHATSAPP_PHONE` | Public business number in international format, including country code (digits only recommended). | Empty |
+| `MAP_QUERY` | Coordinates or address shared by the map and directions link. | `-33.5014011,-70.7642668` |
 
-To learn more about Next.js, take a look at the following resources:
+The default coordinates are the exact business pin from the Google Maps link supplied by the owner: https://maps.app.goo.gl/gDD22X3eD9uM8HtBA.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When `WHATSAPP_PHONE` is valid, “¿Te ayudamos?” opens `wa.me` with a Spanish greeting. No message is sent automatically. Without a valid number, the button remains interactive and shows visiting hours/location instead of a broken or invented recipient. Set the number to activate the direct WhatsApp conversation; do not commit the owner's number. This is a public contact number once enabled, not a secret API credential.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+These variables are read on the server at request time, so the Docker image does not need rebuilding to update them. On Vercel, add them to the appropriate project's environment and redeploy to apply environment changes.
 
-## Deploy on Vercel
+Prices are currently **referential**: small $1,800 CLP, medium $2,000 CLP, large $2,500 CLP. Update `cupSizes` before publishing final prices. No cup volumes, business history, phone number, or domain have been invented.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Docker
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Build and run the production app locally:
+
+```sh
+docker compose up --build
+```
+
+Open http://localhost:3000. Compose reads optional environment overrides from a root `.env` file or the shell (not `.env.local`):
+
+```sh
+cp .env.example .env
+# Edit .env to set the business WhatsApp number if desired.
+docker compose up --build
+```
+
+Alternatively:
+
+```sh
+docker build -t mote-landing .
+docker run --rm -p 3000:3000 --env-file .env mote-landing
+```
+
+The multi-stage image uses Next.js standalone output and runs as a non-root user. This is a production preview, not a hot-reloading development container. Use `npm run dev` for hot reload. `.env` files are excluded from Docker build context and Git.
+
+## Atomic design
+
+```text
+app/                       Next.js routes, metadata, global styles
+components/atoms/          Icons, illustration, section heading
+components/molecules/      Brand, price card, contact button
+components/organisms/      Header, hero, menu, visit section, footer
+components/templates/      Landing page composition
+config/business.ts         Business configuration and prices
+lib/contact.ts             WhatsApp and map URL builders
+tests/                     URL and configuration regression tests
+```
+
+The illustration is original inline SVG; there are no external stock images, tracking scripts, or downloaded fonts. Only the floating contact widget needs client-side state. The embedded Google Map is lazy-loaded and needs internet access; the directions link is also available if the embed is blocked. Animations are limited to a short hero entrance and hover transitions, and respect reduced-motion preferences.
+
+## Checks
+
+```sh
+npm test
+npm run typecheck
+npm run build
+npm start
+```
+
+GitHub Actions runs the tests, TypeScript check, and production build for pull requests. There are no pre-commit hooks in this repository.
+
+## Deployment
+
+The repository has previous Vercel deployment records, but its GitHub integration and production project settings are managed outside this codebase. No GitHub Actions deployment workflow or new hosting provider is configured by this change. Import/connect this repository to the existing Vercel project if needed; Next.js is detected automatically. Set Node.js to 24 and configure the public contact number in the Vercel environment. The build is `npm run build`.
+
+No `.cl` domain is registered or configured. A domain can be connected through the existing Vercel project after the owner chooses and registers one. Do not merge or publish without the owner's approval.
