@@ -43,8 +43,10 @@ test("runtime config can activate WhatsApp and update the map without rebuilding
     process.env.WHATSAPP_PHONE = "";
     process.env.MAP_QUERY = "";
     assert.equal(getBusinessConfig().whatsappUrl, null);
+    assert.equal(getBusinessConfig().isContactEnabled, false);
     assert.equal(getBusinessConfig().mapQuery, "-33.5014011,-70.7642668");
     process.env.WHATSAPP_PHONE = "56912345678";
+    assert.equal(getBusinessConfig().isContactEnabled, false);
     process.env.MAP_QUERY = "Plaza Arica, Chile";
     assert.match(
       getBusinessConfig().whatsappUrl,
