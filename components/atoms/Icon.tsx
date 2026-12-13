@@ -1,4 +1,4 @@
-type IconName = "arrow" | "pin" | "clock" | "whatsapp" | "sun";
+type IconName = "arrow" | "pin" | "clock" | "instagram" | "sun";
 
 export function Icon({
   name,
@@ -21,10 +21,11 @@ export function Icon({
         <path d="M12 6v6l4 2" />
       </>
     ),
-    whatsapp: (
+    instagram: (
       <>
-        <path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.7a8.5 8.5 0 1 1 16.1-4.2Z" />
-        <path d="M8.1 7.6c-.7 1.2.1 3.1 1.7 4.8s3.6 2.5 4.8 1.9l1-1.3-2.4-1.2-.7.7c-1.1-.4-2-1.3-2.5-2.4l.7-.8-1.2-2.4Z" />
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
       </>
     ),
   };

@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/atoms/Icon";
 
-export function ContactButton({ whatsappUrl }: { whatsappUrl: string | null }) {
+export function ContactButton({
+  instagram,
+}: {
+  instagram: { url: string; handle: string } | null;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -17,16 +21,17 @@ export function ContactButton({ whatsappUrl }: { whatsappUrl: string | null }) {
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
   }, [isOpen]);
-  if (whatsappUrl)
+  if (instagram)
     return (
       <a
         className="contact-float"
-        href={whatsappUrl}
+        href={instagram.url}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={`Escríbenos por Instagram (${instagram.handle})`}
       >
-        <Icon name="whatsapp" />
-        <span>¿Te ayudamos?</span>
+        <Icon name="instagram" />
+        <span>Escríbenos</span>
         <Icon name="arrow" />
       </a>
     );
@@ -39,8 +44,8 @@ export function ContactButton({ whatsappUrl }: { whatsappUrl: string | null }) {
         aria-controls={isOpen ? "contact-panel" : undefined}
         onClick={() => setIsOpen(!isOpen)}
       >
-        <Icon name="whatsapp" />
-        <span>¿Te ayudamos?</span>
+        <Icon name="instagram" />
+        <span>Escríbenos</span>
         <Icon name="arrow" />
       </button>
       {isOpen && (

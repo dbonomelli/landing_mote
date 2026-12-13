@@ -30,12 +30,12 @@ export async function LandingPage() {
           <Icon name="sun" />
         </div>
         <Menu />
-        <Promotions />
+        <Promotions instagram={business.instagram} />
         <Visit business={business} />
       </main>
       <Footer />
       {business.isContactEnabled && (
-        <ContactButton whatsappUrl={business.whatsappUrl} />
+        <ContactButton instagram={business.instagram} />
       )}
     </div>
   );

@@ -4,5 +4,5 @@ services:
     ports:
       - "3000:3000"
     environment:
-      WHATSAPP_PHONE: ${WHATSAPP_PHONE:-}
+      INSTAGRAM_URL: ${INSTAGRAM_URL:-https://www.instagram.com/donde.latianena/}
       MAP_QUERY: ${MAP_QUERY:--33.5014011,-70.7642668}

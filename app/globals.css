@@ -577,10 +577,16 @@ h2 {
   font-size: 13px;
   line-height: 1.7;
 }
+.promotion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
 .promotion-link {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   min-height: 44px;
   font-size: 12px;
   text-decoration: underline;
