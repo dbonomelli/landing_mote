@@ -1,7 +1,11 @@
 import { Icon } from "@/components/atoms/Icon";
 import { formatPrice, sharingPromotion } from "@/config/business";
 
-export function Promotions() {
+export function Promotions({
+  instagram,
+}: {
+  instagram: { url: string; handle: string } | null;
+}) {
   const promotion = sharingPromotion;
 
   return (
@@ -48,16 +52,32 @@ export function Promotions() {
             </div>
             <div>
               <dt>Reserva anticipada</dt>
-              <dd>Reserva con un día de anticipación.</dd>
+              <dd>
+                Reserva con un día de anticipación por mensaje en Instagram.
+              </dd>
             </div>
             <div>
               <dt>Abono para reservar</dt>
               <dd>{formatPrice(promotion.deposit)} CLP.</dd>
             </div>
           </dl>
-          <a className="promotion-link" href="#visitanos">
-            Ver punto de retiro <Icon name="arrow" />
-          </a>
+          <div className="promotion-actions">
+            {instagram && (
+              <a
+                className="promotion-link"
+                href={instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="instagram" />
+                <span>Reservar por Instagram ({instagram.handle})</span>
+                <Icon name="arrow" />
+              </a>
+            )}
+            <a className="promotion-link" href="#visitanos">
+              Ver punto de retiro <Icon name="arrow" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

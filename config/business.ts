@@ -1,20 +1,21 @@
-import { buildMapUrls, buildWhatsAppUrl } from "../lib/contact.ts";
+import { buildInstagramContact, buildMapUrls } from "../lib/contact.ts";
+
+const DEFAULT_INSTAGRAM_URL = "https://www.instagram.com/donde.latianena/";
 
 export function getBusinessConfig() {
   // Exact coordinates from Diego's supplied Google Maps business pin.
   const mapQuery = process.env.MAP_QUERY?.trim() || "-33.5014011,-70.7642668";
+  const instagram = buildInstagramContact(
+    process.env.INSTAGRAM_URL?.trim() || DEFAULT_INSTAGRAM_URL,
+  );
   return {
     name: "Mote Donde La Tia Nena",
     hours: "Lunes a domingo · 11:00 a 19:00",
     location: "Plaza Arica, cerca de Maipú, Santiago",
-    // Keep hidden until the owner chooses the public WhatsApp number.
-    isContactEnabled: false,
+    isContactEnabled: instagram !== null,
     mapQuery,
     map: buildMapUrls(mapQuery),
-    whatsappUrl: buildWhatsAppUrl(
-      process.env.WHATSAPP_PHONE || "",
-      "¡Hola, Tía Nena! Me gustaría saber más sobre el mote con huesillo.",
-    ),
+    instagram,
   };
 }
 

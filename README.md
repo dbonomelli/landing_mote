@@ -21,18 +21,18 @@ Open http://localhost:3000. Changes to source files reload automatically. Restar
 
 | Environment variable | Purpose | Default |
 | --- | --- | --- |
-| `WHATSAPP_PHONE` | Public business number in international format, including country code (digits only recommended). | Empty |
+| `INSTAGRAM_URL` | Public business Instagram profile URL or handle (e.g. `https://www.instagram.com/donde.latianena/` or `@donde.latianena`). | `https://www.instagram.com/donde.latianena/` |
 | `MAP_QUERY` | Coordinates or address shared by the map and directions link. | `-33.5014011,-70.7642668` |
 
 The default coordinates are the exact business pin from the Google Maps link supplied by the owner: https://maps.app.goo.gl/gDD22X3eD9uM8HtBA.
 
-The floating “¿Te ayudamos?” button is **temporarily hidden** while the owner chooses the contact number. `getBusinessConfig().isContactEnabled` is `false`; setting `WHATSAPP_PHONE` alone does not show it. When the owner is ready, set the number and change `isContactEnabled` to `true` in `config/business.ts`. The existing widget and URL builder are retained: a valid number opens `wa.me` with a Spanish greeting; a missing/invalid number shows visiting details rather than an invented recipient. No message is sent automatically. Do not commit the owner's number. This is a public contact number once enabled, not a secret API credential.
+The floating “Escríbenos” button and the **Promociones** reservation link open the business Instagram profile (`@donde.latianena`) so visitors can send a message directly. If `INSTAGRAM_URL` is overridden with an invalid value, the floating button is hidden safely rather than linking to an untrusted URL.
 
 These variables are read on the server at request time, so the Docker image does not need rebuilding to update them. On Vercel, add them to the appropriate project's environment and redeploy to apply environment changes.
 
 Cup prices: small $2,000 CLP, medium $2,500 CLP, large $3,500 CLP.
 
-The **Promociones** section shows the owner's current sharing pack: 5 liters of juice, 15 peaches (huesillos), and 1 kilogram of mote for $18,000 CLP. Pickup only at Plaza Arica from 12:00 to 15:00; reserve one day ahead with a $5,000 CLP deposit. The general opening hours remain 11:00–19:00. Update `sharingPromotion` when the offer changes. No cup volumes, business history, phone number, or domain have been invented.
+The **Promociones** section shows the owner's current sharing pack: 5 liters of juice, 15 peaches (huesillos), and 1 kilogram of mote for $18,000 CLP. Pickup only at Plaza Arica from 12:00 to 15:00; reserve one day ahead via Instagram message (`@donde.latianena`) with a $5,000 CLP deposit. The general opening hours remain 11:00–19:00. Update `sharingPromotion` when the offer changes. No cup volumes, business history, phone number, or domain have been invented.
 
 ## Appearance
 
@@ -52,7 +52,7 @@ Open http://localhost:3000. Compose reads optional environment overrides from a 
 
 ```sh
 cp .env.example .env
-# Edit .env to set the business WhatsApp number if desired.
+# Edit .env to override INSTAGRAM_URL or MAP_QUERY if desired.
 docker compose up --build
 ```
 
@@ -74,12 +74,12 @@ components/molecules/      Brand, price card, theme selector, contact button
 components/organisms/      Header, hero, menu, promotions, visit section, footer
 components/templates/      Landing page composition
 config/business.ts         Business configuration and prices
-lib/contact.ts             WhatsApp and map URL builders
+lib/contact.ts             Instagram and map URL builders
 lib/theme.ts               Theme preference normalization and first-paint script
 tests/                     URL, configuration, and theme regression tests
 ```
 
-The drink illustration is original inline SVG. `public/tia-nena-logo.webp` is the owner's circular logo, cropped from the supplied screenshot with a transparent exterior; it is reused in the header/footer and favicon. The cream, dark slate, copper, and muted gold palette complements it. There are no external stock images, tracking scripts, or downloaded fonts. Only the theme selector and the retained (currently hidden) contact widget need client-side state. The embedded Google Map is lazy-loaded and needs internet access; the directions link is also available if the embed is blocked. Animations are limited to a short hero entrance and hover transitions, and respect reduced-motion preferences.
+The drink illustration is original inline SVG. `public/tia-nena-logo.webp` is the owner's circular logo, cropped from the supplied screenshot with a transparent exterior; it is reused in the header/footer and favicon. The cream, dark slate, copper, and muted gold palette complements it. There are no external stock images, tracking scripts, or downloaded fonts. Only the theme selector and the contact widget need client-side state. The embedded Google Map is lazy-loaded and needs internet access; the directions link is also available if the embed is blocked. Animations are limited to a short hero entrance and hover transitions, and respect reduced-motion preferences.
 
 ## Checks
 
