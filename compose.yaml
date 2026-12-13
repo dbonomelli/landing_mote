@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      WHATSAPP_PHONE: ${WHATSAPP_PHONE:-}
+      MAP_QUERY: ${MAP_QUERY:--33.5014011,-70.7642668}
