@@ -24,9 +24,18 @@ export function Promotions() {
         </div>
         <div className="promotion-details">
           <ul className="promotion-contents" aria-label="El pack incluye">
-            <li><strong>{promotion.juiceLiters} L</strong><span>de jugo</span></li>
-            <li><strong>{promotion.peachCount}</strong><span>huesillos</span></li>
-            <li><strong>{promotion.wheatKilograms} kg</strong><span>de mote</span></li>
+            <li>
+              <strong>{promotion.juiceLiters} L</strong>
+              <span>de jugo</span>
+            </li>
+            <li>
+              <strong>{promotion.peachCount}</strong>
+              <span>huesillos</span>
+            </li>
+            <li>
+              <strong>{promotion.wheatKilograms} kg</strong>
+              <span>de mote</span>
+            </li>
           </ul>
           <dl className="promotion-terms">
             <div>
