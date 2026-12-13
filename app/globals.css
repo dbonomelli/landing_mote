@@ -593,6 +593,8 @@ h2 {
   bottom: 94px;
   z-index: 20;
   width: 300px;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
   padding: 27px;
   background: var(--cream);
   border: 1px solid var(--line);
@@ -878,6 +880,7 @@ h2 {
   .contact-panel {
     right: 16px;
     bottom: 84px;
+    max-height: calc(100dvh - 100px);
     width: min(300px, calc(100% - 32px));
   }
 }
