@@ -22,7 +22,7 @@ export function Menu() {
           ))}
         </div>
         <p className="price-note">
-          Precios referenciales en pesos chilenos (CLP).
+          Precios en pesos chilenos (CLP).
         </p>
       </div>
     </section>

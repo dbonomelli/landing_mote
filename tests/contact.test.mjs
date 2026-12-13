@@ -65,9 +65,9 @@ test("runtime config can activate WhatsApp and update the map without rebuilding
 test("the three requested cup prices are formatted as Chilean pesos", () => {
   assert.deepEqual(
     cupSizes.map((cup) => cup.price),
-    [1800, 2000, 2500],
+    [2000, 2500, 3500],
   );
-  assert.equal(formatPrice(1800), "$1.800");
   assert.equal(formatPrice(2000), "$2.000");
   assert.equal(formatPrice(2500), "$2.500");
+  assert.equal(formatPrice(3500), "$3.500");
 });
