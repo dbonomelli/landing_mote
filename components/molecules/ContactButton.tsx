@@ -32,11 +32,25 @@ export function ContactButton({ whatsappUrl }: { whatsappUrl: string | null }) {
     );
   return (
     <aside className="contact-widget" aria-label="Contacto">
+      <button
+        ref={triggerRef}
+        className="contact-float"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? "contact-panel" : undefined}
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <Icon name="whatsapp" />
+        <span>¿Te ayudamos?</span>
+        <Icon name="arrow" />
+      </button>
       {isOpen && (
         <div className="contact-panel" id="contact-panel">
           <button
             className="close-contact"
-            onClick={() => setIsOpen(false)}
+            onClick={() => {
+              setIsOpen(false);
+              triggerRef.current?.focus();
+            }}
             aria-label="Cerrar ayuda"
           >
             ×
@@ -49,17 +63,6 @@ export function ContactButton({ whatsappUrl }: { whatsappUrl: string | null }) {
           </a>
         </div>
       )}
-      <button
-        ref={triggerRef}
-        className="contact-float"
-        aria-expanded={isOpen}
-        aria-controls={isOpen ? "contact-panel" : undefined}
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        <Icon name="whatsapp" />
-        <span>¿Te ayudamos?</span>
-        <Icon name="arrow" />
-      </button>
     </aside>
   );
 }
