@@ -55,12 +55,14 @@ export function ContactButton({ whatsappUrl }: { whatsappUrl: string | null }) {
           >
             ×
           </button>
-          <p className="eyebrow">¡HOLA!</p>
-          <h2>¿Nos vemos en la plaza?</h2>
-          <p>Pasa a visitarnos de lunes a domingo, de 11:00 a 19:00.</p>
-          <a href="#visitanos" onClick={() => setIsOpen(false)}>
-            Ver ubicación <Icon name="arrow" />
-          </a>
+          <div className="contact-panel-content">
+            <p className="eyebrow">¡HOLA!</p>
+            <h2>¿Nos vemos en la plaza?</h2>
+            <p>Pasa a visitarnos de lunes a domingo, de 11:00 a 19:00.</p>
+            <a href="#visitanos" onClick={() => setIsOpen(false)}>
+              Ver ubicación <Icon name="arrow" />
+            </a>
+          </div>
         </div>
       )}
     </aside>
